@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Michal Skrabacz | Engineering Director</title>
+
+<!-- SEO -->
+<meta name="description" content="Engineering Director with 15+ years building mobile, web, and cloud products. Clients include Nokia, Dolby Labs, Virgin Hyperloop, Wella, and Samsung. Based in Amsterdam.">
+<meta name="author" content="Michal Skrabacz">
+<link rel="canonical" href="https://skrabacz.dev">
+
+<!-- Open Graph -->
+<meta property="og:type"        content="profile">
+<meta property="og:url"         content="https://skrabacz.dev">
+<meta property="og:title"       content="Michal Skrabacz | Engineering Director">
+<meta property="og:description" content="Engineering Director with 15+ years building mobile, web, and cloud products. Clients include Nokia, Dolby Labs, Virgin Hyperloop, Wella, and Samsung.">
+<!-- og:image: add a 1200×630 social card image to the repo and point here -->
+<!-- <meta property="og:image" content="https://skrabacz.dev/social-card.png"> -->
+
+<!-- Twitter Card -->
+<meta name="twitter:card"        content="summary_large_image">
+<meta name="twitter:title"       content="Michal Skrabacz | Engineering Director">
+<meta name="twitter:description" content="Engineering Director with 15+ years building mobile, web, and cloud products. Clients include Nokia, Dolby Labs, Virgin Hyperloop, Wella, and Samsung.">
+<!-- <meta name="twitter:image" content="https://skrabacz.dev/social-card.png"> -->
+
+<!-- JSON-LD Person schema -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Michal Skrabacz",
+  "jobTitle": "Engineering Director",
+  "url": "https://skrabacz.dev",
+  "email": "michal@skrabacz.dev",
+  "sameAs": [
+    "https://linkedin.com/in/michalskrabacz",
+    "https://github.com/skrabacz-michal"
+  ],
+  "knowsAbout": ["TypeScript", "Java", "Swift", "Kotlin", "React", "React Native", "Android", "iOS", "Azure", "GCP", "Kubernetes", "Clean Architecture"]
+}
+</script>
+
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg:    #0e1117;
+  --bg2:   #161b24;
+  --bg3:   #1d2433;
+  --green: #4af0a8;
+  --gdim:  #2db87e;
+  --gfaint:rgba(74,240,168,.06);
+  --amber: #f5c842;
+  --blue:  #6ab0f5;
+  --red:   #f07070;
+  --white: #dde3ee;
+  --gray:  #5a6478;
+  --gray2: #2a3040;
+  --font:  'JetBrains Mono', monospace;
+}
+
+html, body { height: 100%; }
+
+body {
+  background: var(--bg);
+  color: var(--white);
+  font-family: var(--font);
+  font-size: 14px;
+  line-height: 1.6;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* scanlines */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,0,0,.025) 2px, rgba(0,0,0,.025) 4px);
+  pointer-events: none;
+  z-index: 9999;
+}
+
+/* ── TITLE BAR ── */
+#titlebar {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  background: var(--bg2);
+  border-bottom: 1px solid var(--gray2);
+  user-select: none;
+}
+.dots { display: flex; gap: 6px; }
+.dot  { width: 12px; height: 12px; border-radius: 50%; }
+.dr { background: #ff5f56; } .dy { background: #ffbd2e; } .dg { background: #27c93f; }
+#titlebar-text { margin-left: 8px; font-size: 12px; color: var(--gray); }
+#titlebar-text span { color: var(--green); }
+
+/* ── OUTPUT AREA ── */
+#output {
+  flex: 1;
+  overflow-y: auto;
+  padding: 24px 0 8px;
+  scroll-behavior: smooth;
+}
+#output-inner {
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* output line types */
+.line         { padding: 1px 0; }
+.line-blank   { height: 10px; }
+.line-cmd     { color: var(--gray); display: flex; gap: 8px; margin-top: 6px; }
+.line-cmd .prompt { color: var(--green); flex-shrink: 0; }
+.line-cmd .typed  { color: var(--white); }
+.line-out     { color: #8898b0; font-size: 13px; font-weight: 300; }
+.line-ok      { color: var(--green); }
+.line-warn    { color: var(--amber); }
+.line-err     { color: var(--red); }
+.line-head    { color: var(--white); font-weight: 500; }
+.line-comment { color: var(--gray); font-style: italic; }
+.line-link    { color: var(--blue); cursor: pointer; }
+.line-link:hover { text-decoration: underline; }
+.line-hl      { color: var(--green); }
+.line-section { border-left: 3px solid var(--gdim); padding-left: 14px; margin: 4px 0; }
+.line-kv      { display: flex; gap: 12px; }
+.line-kv .k   { color: var(--amber); min-width: 110px; flex-shrink: 0; font-size: 12px; }
+.line-kv .v   { color: var(--white); }
+.line-tag     { display: inline-block; font-size: 10px; color: var(--gdim); border: 1px solid rgba(74,240,168,.2); padding: 1px 7px; margin: 2px 3px 2px 0; background: var(--gfaint); }
+.line-stat    { display: inline-flex; flex-direction: column; align-items: center; min-width: 100px; margin: 4px 12px 4px 0; }
+.line-stat .n { font-size: 24px; font-weight: 700; color: var(--green); }
+.line-stat .l { font-size: 10px; color: var(--gray); margin-top: 2px; letter-spacing: .08em; }
+.stats-row    { display: flex; flex-wrap: wrap; margin: 8px 0; }
+
+/* boot sequence */
+.boot-ascii {
+  font-size: clamp(6px, 1.3vw, 10px);
+  line-height: 1.15;
+  color: var(--green);
+  white-space: pre;
+  text-shadow: 0 0 16px rgba(74,240,168,.35);
+  margin-bottom: 10px;
+}
+
+/* ── SUGGESTIONS ── */
+#suggestions {
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 0 24px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding-bottom: 6px;
+}
+.suggestion {
+  font-size: 12px;
+  color: var(--gray);
+  border: 1px solid var(--gray2);
+  padding: 3px 10px;
+  cursor: pointer;
+  transition: color .15s, border-color .15s, background .15s;
+  font-family: var(--font);
+}
+.suggestion:hover,
+.suggestion.selected {
+  color: var(--green);
+  border-color: var(--gdim);
+  background: var(--gfaint);
+}
+.suggestion mark {
+  background: transparent;
+  color: var(--green);
+  font-weight: 700;
+}
+
+/* ── INPUT BAR ── */
+#inputbar {
+  flex-shrink: 0;
+  border-top: 1px solid var(--gray2);
+  background: var(--bg2);
+  padding: 0 24px;
+}
+#inputbar-inner {
+  max-width: 820px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 0;
+}
+#prompt-sym { color: var(--green); font-size: 16px; font-weight: 700; flex-shrink: 0; }
+#cli-input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: var(--white);
+  font-family: var(--font);
+  font-size: 15px;
+  caret-color: var(--green);
+}
+#cli-input::placeholder { color: var(--gray); }
+#hint-kbd {
+  font-size: 11px;
+  color: var(--gray);
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+#hint-kbd kbd { color: var(--gdim); font-family: var(--font); }
+
+/* cursor blink */
+@keyframes blink { 50% { opacity: 0; } }
+.cur { display: inline-block; width: 8px; height: 14px; background: var(--green); vertical-align: middle; animation: blink 1s step-end infinite; }
+
+/* konami flash */
+@keyframes flash { 0%,100%{opacity:1} 50%{opacity:0} }
+.konami-flash { animation: flash .15s 6; }
+
+@media (max-width: 600px) {
+  #output-inner, #inputbar-inner, #suggestions { padding: 0 14px; }
+  .boot-ascii { font-size: 5px; }
+}
+</style>
+</head>
+<body>
+
+<!-- TITLE BAR -->
+<div id="titlebar">
+  <div class="dots"><div class="dot dr"></div><div class="dot dy"></div><div class="dot dg"></div></div>
+  <div id="titlebar-text">mskrabacz<span>@dev</span>:~<span>/portfolio</span></div>
+</div>
+
+<!-- OUTPUT -->
+<div id="output"><div id="output-inner"></div></div>
+
+<!-- SUGGESTIONS -->
+<div id="suggestions"></div>
+
+<!-- INPUT BAR -->
+<div id="inputbar">
+  <div id="inputbar-inner">
+    <div id="prompt-sym">&gt;</div>
+    <input id="cli-input" type="text" autocomplete="off" spellcheck="false" placeholder='Type a command… try "/help"'>
+    <div id="hint-kbd"><kbd>↑↓</kbd> history &nbsp;<kbd>Tab</kbd> complete</div>
+  </div>
+</div>
+
+<script>
+(function () {
+'use strict';
+
+var out    = document.getElementById('output-inner');
+var scroll = document.getElementById('output');
+var input  = document.getElementById('cli-input');
+var sugBox = document.getElementById('suggestions');
+
+// ── History ────────────────────────────────────────
+var cmdHistory = [], histIdx = -1;
+
+// ── Suggestion state ───────────────────────────────
+var selSug = -1;
+
+// ── Konami ────────────────────────────────────────
+var KONAMI = ['ArrowUp','ArrowUp','ArrowDown','ArrowDown','ArrowLeft','ArrowRight','ArrowLeft','ArrowRight','b','a'];
+var konamiPos = 0;
+
+// ── Command definitions ────────────────────────────
+var ALL_COMMANDS = [
+  '/help', '/about', '/skills', '/experience', '/projects', '/principles', '/contact',
+  '/home', '/clear', '/secrets', '/whoami',
+  'whoami', 'ls', 'clear', 'cat about.md', 'cat readme.md',
+  'git log', 'git log --oneline', 'ls -la', 'ls skills/',
+  'ping contact', 'echo principles'
+];
+
+// ── Helpers ────────────────────────────────────────
+function esc(s) {
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+function append(html) {
+  var d = document.createElement('div');
+  d.innerHTML = html;
+  out.appendChild(d);
+  scrollBottom();
+}
+
+function line(cls, html) {
+  return '<div class="line ' + cls + '">' + html + '</div>';
+}
+function blank() { return '<div class="line-blank"></div>'; }
+
+function scrollBottom() {
+  scroll.scrollTop = scroll.scrollHeight;
+}
+
+function printCmd(text) {
+  append(line('line-cmd', '<span class="prompt">&gt;</span> <span class="typed">' + esc(text) + '</span>'));
+}
+
+// ── Boot sequence ──────────────────────────────────
+function boot() {
+  var ascii =
+' __  __ ___ ____ _   _    _    _     \n'+
+'|  \\/  |_ _/ ___| | | |  / \\  | |    \n'+
+'| |\\/| || | |   | |_| | / _ \\ | |    \n'+
+'| |  | || | |___|  _  |/ ___ \\| |___ \n'+
+'|_|  |_|___\\____|_| |_/_/   \\_\\_____|\n'+
+'                                      \n'+
+' ____  _  ______      _    ____    _    ____ _____\n'+
+'/ ___|| |/ /  _ \\    / \\  | __ )  / \\  / ___|__  /\n'+
+'\\___ \\| \' /| |_) |  / _ \\ |  _ \\ / _ \\| |     / / \n'+
+' ___) | . \\|  _ <  / ___ \\| |_) / ___ \\ |___ / /_ \n'+
+'|____/|_|\\_\\_| \\_\\/_/   \\_\\____/_/   \\_\\____/____|';
+
+  append('<pre class="boot-ascii">' + esc(ascii) + '</pre>');
+  append(
+    line('line-ok',   '✓ system boot — portfolio v2.0 loaded') +
+    line('line-ok',   '✓ kernel: engineering-director · 15yr uptime') +
+    line('line-warn', '▸ session started — Amsterdam, NL') +
+    blank() +
+    line('line-head', 'Michal Skrabacz') +
+    line('line-out',  'Engineering Director. 15 years building products end-to-end.') +
+    line('line-out',  'Mobile · Web · Cloud — and the teams that ship them.') +
+    blank() +
+    line('line-comment', '// available for: Engineering Director · VP Eng · Head of Eng · Principal') +
+    blank() +
+    line('line-out', '→ <span class="line-hl">/experience</span> for career · <span class="line-hl">/projects</span> for featured work') +
+    line('line-out', '→ <span class="line-hl">/contact</span> to get in touch') +
+    line('line-comment', '// try: /help for all commands') +
+    blank() +
+    line('line-comment', 'This terminal has more commands than you think...') +
+    line('line-comment', 'Psst — ever tried typing <span class="line-hl">ls</span> in a portfolio?') +
+    line('line-comment', 'Some commands don\'t need a slash. Try: <span class="line-hl">whoami</span>') +
+    line('line-comment', 'Type <span class="line-hl">/secrets</span> if you like finding hidden things.')
+  );
+}
+
+// ── Commands ───────────────────────────────────────
+var CMDS = {
+
+  '/help': function() {
+    append(
+      line('line-head', 'Available commands') + blank() +
+      line('line-kv', '<span class="k">/help</span><span class="v">show this list</span>') +
+      line('line-kv', '<span class="k">/about</span><span class="v">who is Michal · background & stats</span>') +
+      line('line-kv', '<span class="k">/skills</span><span class="v">tech stack · languages · infra · leadership</span>') +
+      line('line-kv', '<span class="k">/experience</span><span class="v">career history — aka git log career</span>') +
+      line('line-kv', '<span class="k">/projects</span><span class="v">featured projects — clients & tech stack</span>') +
+      line('line-kv', '<span class="k">/work</span><span class="v">alias for /experience</span>') +
+      line('line-kv', '<span class="k">/principles</span><span class="v">engineering values I live by</span>') +
+      line('line-kv', '<span class="k">/contact</span><span class="v">email · github · linkedin · availability</span>') +
+      line('line-kv', '<span class="k">/clear</span><span class="v">clear the terminal</span>') +
+      line('line-kv', '<span class="k">/home</span><span class="v">scroll back to top</span>') +
+      blank() +
+      line('line-comment', '// unix aliases also work: whoami, ls, clear, cat about.md, git log') +
+      line('line-comment', '// there are hidden commands too. explore.')
+    );
+  },
+
+  '/about': function() {
+    append(
+      line('line-ok', '$ cat about.md') + blank() +
+      line('line-section',
+        line('line-head', 'Michal Skrabacz') +
+        line('line-out',  'Engineering Director · 15+ years in production') +
+        blank() +
+        line('line-out', 'Highly versatile engineer with command of mobile, web, and cloud.') +
+        line('line-out', 'I design architecture from the ground up and manage the full') +
+        line('line-out', 'development lifecycle — from planning to production.') +
+        blank() +
+        line('line-out', 'I\'ve shipped products for Nokia, Dolby Labs, Virgin Hyperloop,') +
+        line('line-out', 'Wella, Samsung, HERE, and Amer Sports — among others.') +
+        blank() +
+        line('line-out', 'Currently Engineering Director at DK&amp;A. I write code every day.')
+      ) +
+      blank() +
+      '<div class="stats-row">' +
+        '<div class="line-stat"><div class="n">15+</div><div class="l">YEARS EXP</div></div>' +
+        '<div class="line-stat"><div class="n">10+</div><div class="l">CLIENTS</div></div>' +
+        '<div class="line-stat"><div class="n">6</div><div class="l">PLATFORMS</div></div>' +
+        '<div class="line-stat"><div class="n">∞</div><div class="l">COFFEE</div></div>' +
+      '</div>'
+    );
+  },
+
+  '/skills': function() {
+    append(
+      line('line-ok', '$ ls -la skills/') + blank() +
+      line('line-comment', '// languages') +
+      line('line-out', '▸ <span class="line-hl">TypeScript</span> / JavaScript') +
+      line('line-out', '▸ <span class="line-hl">Java</span>') +
+      line('line-out', '▸ <span class="line-hl">Swift</span>') +
+      line('line-out', '▸ <span class="line-hl">Kotlin</span>') +
+      blank() +
+      line('line-comment', '// frameworks & mobile') +
+      line('line-out', '▸ <span class="line-hl">React</span> · Next.js') +
+      line('line-out', '▸ <span class="line-hl">React Native</span>') +
+      line('line-out', '▸ <span class="line-hl">Android</span> · iOS') +
+      blank() +
+      line('line-comment', '// cloud & infra') +
+      line('line-out', '▸ <span class="line-hl">Azure</span> · GCP') +
+      line('line-out', '▸ <span class="line-hl">Kubernetes</span> · Docker · Flux') +
+      line('line-out', '▸ <span class="line-hl">Terraform</span> · Firebase · Node.js') +
+      line('line-out', '▸ <span class="line-hl">GraphQL</span> · REST') +
+      blank() +
+      line('line-comment', '// architecture & practices') +
+      line('line-out', '▸ <span class="line-hl">Clean Architecture</span> · DDD') +
+      line('line-out', '▸ <span class="line-hl">Functional</span> & Reactive programming') +
+      line('line-out', '▸ <span class="line-hl">CI/CD</span> · Test automation') +
+      line('line-out', '▸ <span class="line-hl">Application distribution</span> · App stores')
+    );
+  },
+
+  '/experience': function() {
+    append(
+      line('line-ok', '$ git log --oneline career') + blank() +
+      line('line-section',
+        line('line-kv', '<span class="k">role</span><span class="v line-hl">Engineering Director</span>') +
+        line('line-kv', '<span class="k">company</span><span class="v">DK&amp;A</span>') +
+        line('line-kv', '<span class="k">period</span><span class="v">2024 → present</span>') +
+        line('line-kv', '<span class="k">status</span><span class="v line-ok">● CURRENT</span>') +
+        blank() +
+        line('line-out', 'Engineering Director at a software consultancy delivering for') +
+        line('line-out', 'global enterprise clients. Leading engineering teams across') +
+        line('line-out', 'mobile, web, and cloud projects end-to-end.') +
+        blank() +
+        '<div>' +
+          '<span class="line-tag">TypeScript</span><span class="line-tag">Java</span>' +
+          '<span class="line-tag">React</span><span class="line-tag">Kubernetes</span>' +
+          '<span class="line-tag">Azure</span><span class="line-tag">Engineering leadership</span>' +
+        '</div>'
+      ) +
+      blank() +
+      line('line-section',
+        line('line-kv', '<span class="k">role</span><span class="v line-hl">Tech Lead</span>') +
+        line('line-kv', '<span class="k">company</span><span class="v">DK&amp;A</span>') +
+        line('line-kv', '<span class="k">period</span><span class="v">2016 → 2024</span>') +
+        blank() +
+        line('line-out', '8 years leading full-stack delivery for clients including Nokia,') +
+        line('line-out', 'Virgin Hyperloop, Dolby Labs, Wella, HERE, and Amer Sports.') +
+        line('line-out', 'Mobile, web, IoT, and cloud — end to end.') +
+        blank() +
+        '<div>' +
+          '<span class="line-tag">React Native</span><span class="line-tag">Kotlin</span>' +
+          '<span class="line-tag">Swift</span><span class="line-tag">TypeScript</span>' +
+          '<span class="line-tag">GCP</span><span class="line-tag">AWS</span>' +
+        '</div>'
+      ) +
+      blank() +
+      line('line-section',
+        line('line-kv', '<span class="k">role</span><span class="v line-hl">Senior Android Engineer</span>') +
+        line('line-kv', '<span class="k">company</span><span class="v">Axel Springer Ideas</span>') +
+        line('line-kv', '<span class="k">period</span><span class="v">2013 → 2016</span>') +
+        blank() +
+        line('line-out', 'Built upday — pre-installed on Samsung Galaxy S7. Led Android') +
+        line('line-out', 'development for inside.app and Kompakt across Axel Springer brands.') +
+        blank() +
+        '<div><span class="line-tag">Java</span><span class="line-tag">Kotlin</span><span class="line-tag">Android SDK</span></div>'
+      ) +
+      blank() +
+      line('line-section',
+        line('line-kv', '<span class="k">role</span><span class="v line-hl">Android / Software Engineer</span>') +
+        line('line-kv', '<span class="k">company</span><span class="v">SonyEricsson · BLStream · Nokia</span>') +
+        line('line-kv', '<span class="k">period</span><span class="v">2009 → 2013</span>') +
+        blank() +
+        line('line-out', 'Early career across mobile and embedded systems.') +
+        line('line-out', 'Started at Nokia in 2009 — the foundation of 15+ years in software.') +
+        blank() +
+        '<div><span class="line-tag">Java</span><span class="line-tag">Android</span><span class="line-tag">Symbian</span></div>'
+      )
+    );
+  },
+
+  '/projects': function() {
+    append(
+      line('line-ok', '$ cat projects/featured.md') + blank() +
+      line('line-section',
+        line('line-head', 'Virgin Hyperloop') +
+        line('line-kv', '<span class="k">client</span><span class="v">Virgin Hyperloop One</span>') +
+        line('line-kv', '<span class="k">industry</span><span class="v">Mobility</span>') +
+        line('line-kv', '<span class="k">stack</span><span class="v">Android · Kotlin · HERE Maps</span>') +
+        blank() +
+        line('line-out', 'Investor showcase app built after the first successful Hyperloop') +
+        line('line-out', 'test trial. Simulated a Las Vegas → Los Angeles journey in real time.')
+      ) + blank() +
+      line('line-section',
+        line('line-head', 'upday') +
+        line('line-kv', '<span class="k">client</span><span class="v">Upday GMBH · Axel Springer</span>') +
+        line('line-kv', '<span class="k">industry</span><span class="v">Media</span>') +
+        line('line-kv', '<span class="k">stack</span><span class="v">Java · Android SDK</span>') +
+        blank() +
+        line('line-out', 'News aggregation app pre-installed on Samsung Galaxy S7.') +
+        line('line-out', 'Custom rendering pipeline optimised for performance at scale.')
+      ) + blank() +
+      line('line-section',
+        line('line-head', 'Wellastore') +
+        line('line-kv', '<span class="k">client</span><span class="v">Wella Company</span>') +
+        line('line-kv', '<span class="k">industry</span><span class="v">eCommerce</span>') +
+        line('line-kv', '<span class="k">stack</span><span class="v">React Native · GraphQL · AWS · Contentful</span>') +
+        blank() +
+        line('line-out', 'Unified mobile e-commerce + e-learning platform for a multinational') +
+        line('line-out', 'cosmetics brand. Barcode scanning, video streaming, loyalty program.')
+      ) + blank() +
+      line('line-section',
+        line('line-head', 'Software Manager') +
+        line('line-kv', '<span class="k">client</span><span class="v">Nokia</span>') +
+        line('line-kv', '<span class="k">industry</span><span class="v">Enterprise Mobile Networks</span>') +
+        line('line-kv', '<span class="k">stack</span><span class="v">React · TypeScript · Java · WebSphere</span>') +
+        blank() +
+        line('line-out', 'Network management application for Nokia enterprise clients.') +
+        line('line-out', 'Full-stack: React frontend + Java/EJB backend on WebSphere.')
+      ) + blank() +
+      line('line-section',
+        line('line-head', 'Dolby SoHo') +
+        line('line-kv', '<span class="k">client</span><span class="v">Dolby Labs</span>') +
+        line('line-kv', '<span class="k">industry</span><span class="v">Sound &amp; Display Technology</span>') +
+        line('line-kv', '<span class="k">stack</span><span class="v">Android · Kotlin · Firebase</span>') +
+        blank() +
+        line('line-out', 'Event &amp; AR showcase app for Dolby\'s flagship New York showroom.') +
+        line('line-out', 'Event booking, immersive AR installations, photo/video sharing.')
+      )
+    );
+  },
+
+  '/principles': function() {
+    append(
+      line('line-ok', '$ cat principles.txt') + blank() +
+      line('line-section',
+        line('line-head', '01 · Code is communication') +
+        line('line-out', 'The next person to read your code is future-you at 2am during an incident.') +
+        line('line-out', 'Clarity beats cleverness. Always.')
+      ) + blank() +
+      line('line-section',
+        line('line-head', '02 · Lead by doing') +
+        line('line-out', 'Tech leads who stop coding lose touch. I write code every week.')
+      ) + blank() +
+      line('line-section',
+        line('line-head', '03 · Systems over heroics') +
+        line('line-out', "One-person fire-fighting doesn't scale. Build the runbook, not the habit of heroism.")
+      ) + blank() +
+      line('line-section',
+        line('line-head', '04 · Boring tech is good tech') +
+        line('line-out', 'Reach for the new stack only when the old one genuinely cannot solve the problem.')
+      ) + blank() +
+      line('line-section',
+        line('line-head', '05 · Ship, then refine') +
+        line('line-out', 'Perfect is the enemy of shipped. Architecture evolves with real data.')
+      ) + blank() +
+      line('line-section',
+        line('line-head', '06 · Invest in people') +
+        line('line-out', 'The best technical decision I can make is helping an engineer reach their next level.')
+      )
+    );
+  },
+
+  '/contact': function() {
+    append(
+      line('line-ok', '$ ping mskrabacz') +
+      line('line-out', 'PING mskrabacz — host reachable. avg response time: <span class="line-hl">24h</span>') +
+      blank() +
+      line('line-kv', '<span class="k">email</span><span class="v"><a class="line-link" href="mailto:michal@skrabacz.dev">michal@skrabacz.dev</a></span>') +
+      line('line-kv', '<span class="k">linkedin</span><span class="v"><a class="line-link" href="https://linkedin.com/in/michalskrabacz" target="_blank" rel="noopener noreferrer">linkedin.com/in/michalskrabacz</a></span>') +
+      line('line-kv', '<span class="k">github</span><span class="v"><a class="line-link" href="https://github.com/skrabacz-michal" target="_blank" rel="noopener noreferrer">github.com/skrabacz-michal</a></span>') +
+      line('line-kv', '<span class="k">location</span><span class="v" style="color:var(--gray)">Amsterdam, NL · remote-first · open to relocation</span>') +
+      line('line-kv', '<span class="k">open to</span><span class="v" style="color:var(--gray)">Engineering Director · VP Eng · Head of Eng · Principal</span>')
+    );
+  },
+
+  '/clear': function() {
+    out.innerHTML = '';
+    boot();
+  },
+
+  '/home': function() {
+    scroll.scrollTop = 0;
+    append(line('line-ok', '↑ scrolled to top'));
+  },
+
+  '/secrets': function() {
+    append(
+      line('line-warn', '⚠  classified — access granted') + blank() +
+      line('line-out', '> I once deployed to production on a Friday at 4:55pm.') +
+      line('line-out', '  It was fine. (It was not fine.)') +
+      blank() +
+      line('line-out', '> My first "distributed system" was a PHP app on shared hosting') +
+      line('line-out', '  with cron jobs as a message queue. It ran for 4 years.') +
+      blank() +
+      line('line-out', '> The Konami code does something on this page. <span class="line-hl">↑↑↓↓←→←→BA</span>') +
+      blank() +
+      line('line-comment', '// that\'s enough. some things should stay secret.')
+    );
+  },
+
+  'whoami': function() {
+    append(
+      line('line-out', 'michal-skrabacz') +
+      line('line-out', 'uid=1337(engineer) gid=0(engineering-director) groups=0(engineering-director),42(principal),99(mentor)') +
+      line('line-out', 'shell=/bin/zsh  uptime=15yrs  status=available')
+    );
+  },
+
+  'ls': function() {
+    append(
+      line('line-out',
+        '<span class="line-hl">about.md</span>  ' +
+        '<span class="line-hl">skills/</span>  ' +
+        '<span class="line-hl">experience/</span>  ' +
+        '<span class="line-hl">projects/</span>  ' +
+        '<span class="line-hl">principles.txt</span>  ' +
+        '<span class="line-hl">contact.json</span>  ' +
+        '<span style="color:var(--gray)">secrets/  .hidden/</span>'
+      ) +
+      line('line-comment', '// hint: you can cat most of these')
+    );
+  },
+
+  'clear': function() { CMDS['/clear'](); },
+
+  'cat about.md':   function() { CMDS['/about'](); },
+  'cat readme.md':  function() { CMDS['/about'](); },
+  '/work':          function() { CMDS['/experience'](); },
+  'git log':        function() { CMDS['/experience'](); },
+  'git log --oneline': function() { CMDS['/experience'](); },
+  'ls -la':         function() { CMDS['ls'](); },
+  'ls skills/':     function() { CMDS['/skills'](); },
+  'ping contact':   function() { CMDS['/contact'](); },
+  'echo principles':function() { CMDS['/principles'](); },
+  '/whoami':        function() { CMDS['whoami'](); },
+};
+
+// ── Suggestions ────────────────────────────────────
+function matchCommands(q) {
+  if (!q) return [];
+  var ql = q.toLowerCase();
+  var results = [];
+  for (var i = 0; i < ALL_COMMANDS.length; i++) {
+    var cmd = ALL_COMMANDS[i];
+    var cl = cmd.toLowerCase();
+    var idx = cl.indexOf(ql);
+    if (idx !== -1) {
+      var highlighted = esc(cmd.slice(0, idx)) + '<mark>' + esc(cmd.slice(idx, idx + q.length)) + '</mark>' + esc(cmd.slice(idx + q.length));
+      results.push({ cmd: cmd, html: highlighted, score: idx === 0 ? 2 : 1 });
+    }
+  }
+  results.sort(function(a,b){ return b.score - a.score; });
+  return results.slice(0, 6);
+}
+
+function renderSuggestions(q) {
+  var matches = matchCommands(q);
+  selSug = -1;
+  if (!q || matches.length === 0) { sugBox.innerHTML = ''; return; }
+  var html = '';
+  for (var i = 0; i < matches.length; i++) {
+    html += '<div class="suggestion" data-cmd="' + esc(matches[i].cmd) + '" data-idx="' + i + '">' + matches[i].html + '</div>';
+  }
+  sugBox.innerHTML = html;
+  sugBox.querySelectorAll('.suggestion').forEach(function(el) {
+    el.addEventListener('mousedown', function(e) {
+      e.preventDefault();
+      input.value = el.dataset.cmd;
+      sugBox.innerHTML = '';
+      input.focus();
+    });
+  });
+}
+
+function selectSuggestion(dir) {
+  var items = sugBox.querySelectorAll('.suggestion');
+  if (!items.length) return false;
+  items.forEach(function(el){ el.classList.remove('selected'); });
+  selSug = Math.max(-1, Math.min(selSug + dir, items.length - 1));
+  if (selSug >= 0) {
+    items[selSug].classList.add('selected');
+    input.value = items[selSug].dataset.cmd;
+  }
+  return true;
+}
+
+// ── Execute command ────────────────────────────────
+function execute(raw) {
+  var cmd = raw.trim();
+  if (!cmd) return;
+  cmdHistory.unshift(cmd);
+  histIdx = -1;
+  printCmd(cmd);
+  sugBox.innerHTML = '';
+  var key = cmd.toLowerCase();
+  if (CMDS[key]) {
+    CMDS[key]();
+  } else {
+    append(
+      line('line-err', 'command not found: ' + esc(cmd)) +
+      line('line-comment', '// try /help to see available commands')
+    );
+  }
+  append(blank());
+}
+
+// ── Input events ───────────────────────────────────
+input.addEventListener('input', function() {
+  renderSuggestions(input.value);
+});
+
+input.addEventListener('keydown', function(e) {
+  // Tab — autocomplete first suggestion
+  if (e.key === 'Tab') {
+    e.preventDefault();
+    var first = sugBox.querySelector('.suggestion');
+    if (first) { input.value = first.dataset.cmd; sugBox.innerHTML = ''; }
+    return;
+  }
+  // Arrow up/down — suggestion nav or history
+  if (e.key === 'ArrowUp') {
+    e.preventDefault();
+    var hasSug = sugBox.querySelectorAll('.suggestion').length > 0 && input.value;
+    if (hasSug) { selectSuggestion(-1); return; }
+    if (histIdx < cmdHistory.length - 1) { histIdx++; input.value = cmdHistory[histIdx]; sugBox.innerHTML = ''; }
+    return;
+  }
+  if (e.key === 'ArrowDown') {
+    e.preventDefault();
+    var hasSug2 = sugBox.querySelectorAll('.suggestion').length > 0;
+    if (hasSug2 && selSug >= 0) { selectSuggestion(1); return; }
+    if (histIdx > 0) { histIdx--; input.value = cmdHistory[histIdx]; }
+    else if (histIdx === 0) { histIdx = -1; input.value = ''; }
+    return;
+  }
+  // Enter
+  if (e.key === 'Enter') {
+    execute(input.value);
+    input.value = '';
+    return;
+  }
+  // Escape — clear suggestions
+  if (e.key === 'Escape') {
+    sugBox.innerHTML = '';
+    selSug = -1;
+    return;
+  }
+  // Konami tracker
+  if (e.key === KONAMI[konamiPos]) {
+    konamiPos++;
+    if (konamiPos === KONAMI.length) {
+      konamiPos = 0;
+      doKonami();
+    }
+  } else {
+    konamiPos = 0;
+  }
+});
+
+// keep focus on input
+document.addEventListener('keydown', function(e) {
+  if (e.target === input) return;
+  if (e.key.length === 1 && !e.ctrlKey && !e.metaKey) {
+    input.focus();
+  }
+});
+
+// ── Konami easter egg ──────────────────────────────
+function doKonami() {
+  document.body.classList.add('konami-flash');
+  setTimeout(function(){ document.body.classList.remove('konami-flash'); }, 2000);
+  append(
+    blank() +
+    line('line-warn', '★ ★ ★  KONAMI CODE ACTIVATED  ★ ★ ★') +
+    blank() +
+    line('line-out', '+30 lives added to your engineering career.') +
+    line('line-out', 'Fun fact: I discovered this code before I wrote my first function.') +
+    line('line-out', 'Both changed how I see systems.') +
+    blank() +
+    line('line-comment', '// achievement unlocked: "reads the docs (the fun ones)"')
+  );
+}
+
+// ── Boot ───────────────────────────────────────────
+boot();
+input.focus();
+
+}());
+</script>
+</body>
+</html>
