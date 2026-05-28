@@ -277,8 +277,8 @@ var konamiPos = 0;
 
 // ── Command definitions ────────────────────────────
 var ALL_COMMANDS = [
-  '/help', '/about', '/skills', '/experience', '/projects', '/principles', '/contact',
-  '/home', '/clear', '/secrets', '/whoami',
+  '/help', '/about', '/skills', '/experience', '/projects', '/principles', '/contact', '/cv',
+  '/home', '/clear', '/secrets', '/whoami', '/download',
   'whoami', 'ls', 'clear', 'cat about.md', 'cat readme.md',
   'git log', 'git log --oneline', 'ls -la', 'ls skills/',
   'ping contact', 'echo principles'
@@ -361,6 +361,7 @@ var CMDS = {
       line('line-kv', '<span class="k">/work</span><span class="v">alias for /experience</span>') +
       line('line-kv', '<span class="k">/principles</span><span class="v">engineering values I live by</span>') +
       line('line-kv', '<span class="k">/contact</span><span class="v">email · github · linkedin · availability</span>') +
+      line('line-kv', '<span class="k">/cv</span><span class="v">download CV as PDF</span>') +
       line('line-kv', '<span class="k">/clear</span><span class="v">clear the terminal</span>') +
       line('line-kv', '<span class="k">/home</span><span class="v">scroll back to top</span>') +
       blank() +
@@ -574,9 +575,26 @@ var CMDS = {
       line('line-kv', '<span class="k">linkedin</span><span class="v"><a class="line-link" href="https://linkedin.com/in/michalskrabacz" target="_blank" rel="noopener noreferrer">linkedin.com/in/michalskrabacz</a></span>') +
       line('line-kv', '<span class="k">github</span><span class="v"><a class="line-link" href="https://github.com/skrabacz-michal" target="_blank" rel="noopener noreferrer">github.com/skrabacz-michal</a></span>') +
       line('line-kv', '<span class="k">location</span><span class="v" style="color:var(--gray)">Amsterdam, NL · remote-first · open to relocation</span>') +
-      line('line-kv', '<span class="k">open to</span><span class="v" style="color:var(--gray)">Engineering Director · VP Eng · Head of Eng · Principal</span>')
+      line('line-kv', '<span class="k">open to</span><span class="v" style="color:var(--gray)">Engineering Director · VP Eng · Head of Eng · Principal</span>') +
+      line('line-kv', '<span class="k">cv</span><span class="v"><a class="line-link" href="./michal-skrabacz-cv.pdf" download>download PDF</a></span>')
     );
   },
+
+  '/cv': function() {
+    var a = document.createElement('a');
+    a.href = './michal-skrabacz-cv.pdf';
+    a.download = 'Michal-Skrabacz-CV.pdf';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    append(
+      line('line-ok', '↓ downloading CV...') +
+      line('line-out', 'Michal-Skrabacz-CV.pdf — March 2025') +
+      line('line-comment', '// or open directly: <a class="line-link" href="./michal-skrabacz-cv.pdf" target="_blank" rel="noopener noreferrer">skrabacz.dev/michal-skrabacz-cv.pdf</a>')
+    );
+  },
+
+  '/download': function() { CMDS['/cv'](); },
 
   '/clear': function() {
     out.innerHTML = '';
